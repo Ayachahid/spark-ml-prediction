@@ -132,7 +132,7 @@ services:
   # JUPYTERLAB + PYSPARK
   # =====================
   jupyter:
-    image: jupyter/pyspark-notebook:spark-3.3.2
+    image: jupyter/pyspark-notebook:spark-3.4.1
     container_name: jupyter
     environment:
       - SPARK_MASTER=spark://spark-master:7077
@@ -144,6 +144,9 @@ services:
     volumes:
       - ./notebooks:/home/jovyan/work
       - ./data:/home/jovyan/data
+      - ./docker/spark/spark-defaults.conf:/usr/local/spark/conf/spark-defaults.conf
+      - ./docker/hadoop/core-site.xml:/usr/local/spark/conf/core-site.xml
+      - ./docker/hadoop/hdfs-site.xml:/usr/local/spark/conf/hdfs-site.xml
     depends_on:
       - spark-master
       - namenode
@@ -155,12 +158,6 @@ volumes:
   datanode1:
   datanode2:
   datanode3:
-  jupyter:
-  spark-master:
-  spark-worker1:
-  spark-worker2:
-  spark-worker3:
-
 
 networks:
   cluster_net:
