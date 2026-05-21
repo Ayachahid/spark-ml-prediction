@@ -1,3 +1,13 @@
+version: "3.8"
+
+# ======================================================
+#  Réseau commun — Spark ET Hadoop se voient par nom
+# ======================================================
+networks:
+  cluster_net:
+    driver: bridge
+
+
 services:
 
   # =====================
@@ -8,59 +18,58 @@ services:
     container_name: namenode
     environment:
       - CLUSTER_NAME=test-cluster
+      - CORE_CONF_fs_defaultFS=hdfs://namenode:9000          # AJOUT : indispensable
+      - HDFS_CONF_dfs_replication=2
     ports:
-      - "9870:9870"
+      - "9870:9870"   # Interface web HDFS → http://localhost:9870
       - "9000:9000"
     volumes:
       - namenode:/hadoop/dfs/name
+    networks:
+      - cluster_net                                          # AJOUT
 
   # =====================
-  # DATANODES
+  # DATANODES 
   # =====================
   datanode1:
     image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode1
     environment:
       - CORE_CONF_fs_defaultFS=hdfs://namenode:9000
+      - HDFS_CONF_dfs_replication=2
     volumes:
       - datanode1:/hadoop/dfs/data
     depends_on:
       - namenode
+    networks:
+      - cluster_net                                          # AJOUT
 
   datanode2:
     image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode2
     environment:
       - CORE_CONF_fs_defaultFS=hdfs://namenode:9000
+      - HDFS_CONF_dfs_replication=2
     volumes:
       - datanode2:/hadoop/dfs/data
     depends_on:
       - namenode
+    networks:
+      - cluster_net                                          # AJOUT
+
 
   datanode3:
     image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode3
     environment:
       - CORE_CONF_fs_defaultFS=hdfs://namenode:9000
+      - HDFS_CONF_dfs_replication=2
     volumes:
       - datanode3:/hadoop/dfs/data
     depends_on:
       - namenode
-
-  datanode4:
-    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
-    environment:
-      - CORE_CONF_fs_defaultFS=hdfs://namenode:9000
-    volumes:
-      - datanode4:/hadoop/dfs/data
-    depends_on:
-      - namenode
-
-  datanode5:
-    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
-    environment:
-      - CORE_CONF_fs_defaultFS=hdfs://namenode:9000
-    volumes:
-      - datanode5:/hadoop/dfs/data
-    depends_on:
-      - namenode
+    networks:
+      - cluster_net 
 
   # =====================
   # SPARK MASTER
@@ -68,54 +77,88 @@ services:
   spark-master:
     image: apache/spark:3.4.1
     container_name: spark-master
-    command: >
-      /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    environment:
+      - SPARK_MASTER_HOST=spark-master
+      - SPARK_MASTER_PORT=7077
+      # AJOUT : Spark doit savoir où est HDFS
+      - HADOOP_CONF_DIR=/opt/hadoop/conf
+      - CORE_CONF_fs_defaultFS=hdfs://namenode:9000
     ports:
-      - "8080:8080"
+      - "8080:8080"   # Interface web Spark → http://localhost:8080
       - "7077:7077"
+    depends_on:
+      - namenode
+    networks:
+      - cluster_net                                          # AJOUT
 
   # =====================
-  # SPARK WORKERS
+  # SPARK WORKERS 
   # =====================
   spark-worker1:
     image: apache/spark:3.4.1
+    container_name: spark-worker1
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    environment:
+      - SPARK_WORKER_MEMORY=1g                              # AJOUT : limite RAM
+      - SPARK_WORKER_CORES=1
+      - CORE_CONF_fs_defaultFS=hdfs://namenode:9000         # AJOUT
     depends_on:
       - spark-master
-    command: >
-      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    networks:
+      - cluster_net                                          # AJOUT
 
   spark-worker2:
     image: apache/spark:3.4.1
+    container_name: spark-worker2
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    environment:
+      - SPARK_WORKER_MEMORY=1g
+      - SPARK_WORKER_CORES=1
+      - CORE_CONF_fs_defaultFS=hdfs://namenode:9000         # AJOUT
     depends_on:
       - spark-master
-    command: >
-      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    networks:
+      - cluster_net                                          # AJOUT
+
 
   spark-worker3:
     image: apache/spark:3.4.1
+    container_name: spark-worker3
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    environment:
+      - SPARK_WORKER_MEMORY=1g                              # AJOUT : limite RAM
+      - SPARK_WORKER_CORES=1
+      - CORE_CONF_fs_defaultFS=hdfs://namenode:9000         # AJOUT
     depends_on:
       - spark-master
-    command: >
-      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    networks:
+      - cluster_net                                          # AJOUT
 
-  spark-worker4:
-    image: apache/spark:3.4.1
+  # =====================
+  # JUPYTERLAB + PYSPARK   ← MANQUAIT COMPLÈTEMENT
+  # =====================
+  jupyter:
+    image: jupyter/pyspark-notebook:spark-3.3.2
+    container_name: jupyter
+    environment:
+      - SPARK_MASTER=spark://spark-master:7077
+      - JUPYTER_ENABLE_LAB=yes
+      - JUPYTER_TOKEN=projet123                             # mot de passe : projet123
+      - PYSPARK_PYTHON=python3
+    ports:
+      - "8888:8888"   # JupyterLab → http://localhost:8888
+    volumes:
+      - ./notebooks:/home/jovyan/work                       # tes notebooks sauvés en local
+      - ./data:/home/jovyan/data                            # ton CSV accessible depuis Jupyter
     depends_on:
       - spark-master
-    command: >
-      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
-
-  spark-worker5:
-    image: apache/spark:3.4.1
-    depends_on:
-      - spark-master
-    command: >
-      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+      - namenode
+    networks:
+      - cluster_net                                          # AJOUT
 
 volumes:
   namenode:
   datanode1:
   datanode2:
   datanode3:
-  datanode4:
-  datanode5:
