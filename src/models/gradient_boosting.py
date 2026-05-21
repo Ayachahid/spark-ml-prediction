@@ -75,8 +75,8 @@ train_data, test_data = final_data.randomSplit([0.8, 0.2], seed=42)
 gbt = GBTRegressor(
     featuresCol="features",
     labelCol=label_column,
-    maxIter=100,     # number of boosting iterations
-    maxDepth=5       # usually smaller than Random Forest
+    maxIter=100,     
+    maxDepth=5       
 )
 
 # ============================================================
