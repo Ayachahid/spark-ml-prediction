@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+
+<configuration>
+
+  <!-- ================================================
+       RÉPLICATION : chaque fichier est copié sur
+       3 datanodes → si un tombe, les données existent
+       encore sur les 2 autres (fault tolerance)
+  ================================================ -->
+  <property>
+    <name>dfs.replication</name>
+    <value>3</value>
+    <description>
+      Nombre de copies de chaque bloc.
+      On a 3 datanodes donc on met 3.
+    </description>
+  </property>
+
+  <!-- ================================================
+       Où le NAMENODE stocke ses métadonnées
+       (liste de tous les fichiers et leur emplacement)
+  ================================================ -->
+  <property>
+    <name>dfs.namenode.name.dir</name>
+    <value>file:///hadoop/dfs/name</value>
+  </property>
+
+  <!-- ================================================
+       Où les DATANODES stockent les vrais blocs
+       de données
+  ================================================ -->
+  <property>
+    <name>dfs.datanode.data.dir</name>
+    <value>file:///hadoop/dfs/data</value>
+  </property>
+
+  <!-- ================================================
+       Taille d'un bloc HDFS = 128 MB
+       Un gros fichier CSV sera découpé en blocs
+       de 128MB chacun réparti sur les datanodes
+  ================================================ -->
+  <property>
+    <name>dfs.blocksize</name>
+    <value>134217728</value>
+    <description>128 MB en octets</description>
+  </property>
+
+  <!-- ================================================
+       Désactiver le mode sans échec au démarrage
+       (utile en développement)
+  ================================================ -->
+  <property>
+    <name>dfs.safemode.threshold.pct</name>
+    <value>0</value>
+  </property>
+
+  <!-- ================================================
+       Autoriser les connexions depuis Spark/Jupyter
+  ================================================ -->
+  <property>
+    <name>dfs.permissions.enabled</name>
+    <value>false</value>
+  </property>
+
+  <!-- ================================================
+       Interface web du Namenode accessible depuis
+       le navigateur → http://localhost:9870
+  ================================================ -->
+  <property>
+    <name>dfs.namenode.http-address</name>
+    <value>namenode:9870</value>
+  </property>
+
+</configuration>
