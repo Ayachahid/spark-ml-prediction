@@ -10,5 +10,4 @@
 +pip install -r requirements.txt
 
 # lien de raw et cleaned dataset avec 500_000 row
-
-https://drive.google.com/drive/folders/1rj5hhzjJWY9pD7EIK6UmoOa0xoNuDS1N?usp=sharing
++https://drive.google.com/drive/folders/1rj5hhzjJWY9pD7EIK6UmoOa0xoNuDS1N?usp=sharing
