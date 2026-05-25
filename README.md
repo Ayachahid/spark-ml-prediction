@@ -60,50 +60,103 @@ Period covered: January 2015
 ```
 ## Dataset Schema
 
-| Column | Data Type | Description |
-|----------|-----------|-------------|
-| VendorID | Integer | Identifier of the technology provider that recorded the trip. |
-| tpep_pickup_datetime | Timestamp | Date and time when the taxi trip started. |
-| tpep_dropoff_datetime | Timestamp | Date and time when the taxi trip ended. |
-| passenger_count | Integer | Number of passengers transported during the trip. |
-| trip_distance | Float | Total distance traveled during the trip (in miles). |
-| pickup_longitude | Float | Longitude coordinate of the pickup location. |
-| pickup_latitude | Float | Latitude coordinate of the pickup location. |
-| RateCodeID | Integer | Code representing the fare rate applied to the trip. |
-| store_and_fwd_flag | String | Indicates whether the trip record was temporarily stored before being sent to the server. |
-| dropoff_longitude | Float | Longitude coordinate of the dropoff location. |
-| dropoff_latitude | Float | Latitude coordinate of the dropoff location. |
-| payment_type | Integer | Payment method used by the passenger. |
-| fare_amount | Float | Base fare charged for the trip. |
-| extra | Float | Additional charges and surcharges. |
-| mta_tax | Float | Tax imposed by the Metropolitan Transportation Authority (MTA). |
-| improvement_surcharge | Float | Additional surcharge introduced by the TLC in 2015. |
-| tip_amount | Float | Tip paid by the passenger. |
-| tolls_amount | Float | Total toll charges incurred during the trip. |
-| total_amount | Float | Final amount paid by the passenger, including fares, taxes, tips, and tolls. |
+### VendorID
+- Data Type: Integer
+- Description: Identifier of the technology provider that recorded the trip.
+
+### tpep_pickup_datetime
+- Data Type: Timestamp
+- Description: Date and time when the taxi trip started.
+
+### tpep_dropoff_datetime
+- Data Type: Timestamp
+- Description: Date and time when the taxi trip ended.
+
+### passenger_count
+- Data Type: Integer
+- Description: Number of passengers transported during the trip.
+
+### trip_distance
+- Data Type: Float
+- Description: Total distance traveled during the trip, measured in miles.
+
+### pickup_longitude
+- Data Type: Float
+- Description: Longitude coordinate of the pickup location.
+
+### pickup_latitude
+- Data Type: Float
+- Description: Latitude coordinate of the pickup location.
+
+### RateCodeID
+- Data Type: Integer
+- Description: Code representing the fare rate applied to the trip.
+
+### store_and_fwd_flag
+- Data Type: String
+- Description: Indicates whether the trip record was temporarily stored before being transmitted to the server.
+
+### dropoff_longitude
+- Data Type: Float
+- Description: Longitude coordinate of the dropoff location.
+
+### dropoff_latitude
+- Data Type: Float
+- Description: Latitude coordinate of the dropoff location.
+
+### payment_type
+- Data Type: Integer
+- Description: Payment method used by the passenger.
+
+### fare_amount
+- Data Type: Float
+- Description: Base fare charged for the trip.
+
+### extra
+- Data Type: Float
+- Description: Additional surcharges applied to the trip.
+
+### mta_tax
+- Data Type: Float
+- Description: Tax imposed by the Metropolitan Transportation Authority (MTA).
+
+### improvement_surcharge
+- Data Type: Float
+- Description: Additional surcharge introduced by the TLC in 2015.
+
+### tip_amount
+- Data Type: Float
+- Description: Tip paid by the passenger.
+
+### tolls_amount
+- Data Type: Float
+- Description: Total toll charges incurred during the trip.
+
+### total_amount
+- Data Type: Float
+- Description: Final amount paid by the passenger, including fare, taxes, tolls, and tips.
+
+---
 
 ## Payment Type Codes
 
-| Code | Payment Method |
-|------|----------------|
-| 1 | Credit Card |
-| 2 | Cash |
-| 3 | No Charge |
-| 4 | Dispute |
-| 5 | Unknown |
-| 6 | Voided Trip |
+- **1** → Credit Card
+- **2** → Cash
+- **3** → No Charge
+- **4** → Dispute
+- **5** → Unknown
+- **6** → Voided Trip
+
+---
 
 ## Rate Code IDs
 
-| Code | Description |
-|------|-------------|
-| 1 | Standard Rate |
-| 2 | JFK Airport |
-| 3 | Newark Airport |
-| 4 | Nassau or Westchester |
-| 5 | Negotiated Fare |
-| 6 | Group Ride |
-
+- **1** → Standard Rate
+- **2** → JFK Airport
+- **3** → Newark Airport
+- **4** → Nassau or Westchester
+- **5** → Negotiated Fare
+- **6** → Group Ride
 
 # lien de raw et cleaned dataset avec 500_000 row
 +https://drive.google.com/drive/folders/1rj5hhzjJWY9pD7EIK6UmoOa0xoNuDS1N?usp=sharing
