@@ -57,60 +57,52 @@ Approximately 12.7 million taxi trips
 File size around 2 GB
 Period covered: January 2015
 
-Dataset Schema
-Column	Description
-VendorID	Identifier of the technology provider that recorded the trip
-tpep_pickup_datetime	Date and time when the trip started
-tpep_dropoff_datetime	Date and time when the trip ended
-passenger_count	Number of passengers in the taxi
-trip_distance	Distance traveled in miles
-pickup_longitude	Pickup longitude coordinate
-pickup_latitude	Pickup latitude coordinate
-RateCodeID	Fare rate code used for the trip
-store_and_fwd_flag	Indicates whether the trip data was stored before transmission
-dropoff_longitude	Dropoff longitude coordinate
-dropoff_latitude	Dropoff latitude coordinate
-payment_type	Payment method used by the passenger
-fare_amount	Base fare amount
-extra	Additional surcharges
-mta_tax	MTA tax amount
-improvement_surcharge	Improvement surcharge introduced in 2015
-tip_amount	Tip amount paid by passenger
-tolls_amount	Toll charges
-total_amount	Total amount paid for the trip
+```
+## Dataset Schema
 
-Payment Types
-Code	Payment Method
-1	Credit Card
-2	Cash
-3	No Charge
-4	Dispute
-5	Unknown
-6	Voided Trip
+| Column | Data Type | Description |
+|----------|-----------|-------------|
+| VendorID | Integer | Identifier of the technology provider that recorded the trip. |
+| tpep_pickup_datetime | Timestamp | Date and time when the taxi trip started. |
+| tpep_dropoff_datetime | Timestamp | Date and time when the taxi trip ended. |
+| passenger_count | Integer | Number of passengers transported during the trip. |
+| trip_distance | Float | Total distance traveled during the trip (in miles). |
+| pickup_longitude | Float | Longitude coordinate of the pickup location. |
+| pickup_latitude | Float | Latitude coordinate of the pickup location. |
+| RateCodeID | Integer | Code representing the fare rate applied to the trip. |
+| store_and_fwd_flag | String | Indicates whether the trip record was temporarily stored before being sent to the server. |
+| dropoff_longitude | Float | Longitude coordinate of the dropoff location. |
+| dropoff_latitude | Float | Latitude coordinate of the dropoff location. |
+| payment_type | Integer | Payment method used by the passenger. |
+| fare_amount | Float | Base fare charged for the trip. |
+| extra | Float | Additional charges and surcharges. |
+| mta_tax | Float | Tax imposed by the Metropolitan Transportation Authority (MTA). |
+| improvement_surcharge | Float | Additional surcharge introduced by the TLC in 2015. |
+| tip_amount | Float | Tip paid by the passenger. |
+| tolls_amount | Float | Total toll charges incurred during the trip. |
+| total_amount | Float | Final amount paid by the passenger, including fares, taxes, tips, and tolls. |
 
-Rate Codes
-Code	Description
-1	Standard Rate
-2	JFK Airport
-3	Newark Airport
-4	Nassau or Westchester
-5	Negotiated Fare
-6	Group Ride
+## Payment Type Codes
 
-Project Objectives
+| Code | Payment Method |
+|------|----------------|
+| 1 | Credit Card |
+| 2 | Cash |
+| 3 | No Charge |
+| 4 | Dispute |
+| 5 | Unknown |
+| 6 | Voided Trip |
 
-The main objectives of this project are:
+## Rate Code IDs
 
-Explore taxi demand patterns in New York City.
-Analyze passenger behavior.
-Study trip distances and durations.
-Analyze fare distribution and tipping behavior.
-Identify peak hours and busiest days.
-Perform data cleaning and preprocessing.
-Build visualizations and dashboards.
-Develop machine learning models for prediction tasks.
-
-
+| Code | Description |
+|------|-------------|
+| 1 | Standard Rate |
+| 2 | JFK Airport |
+| 3 | Newark Airport |
+| 4 | Nassau or Westchester |
+| 5 | Negotiated Fare |
+| 6 | Group Ride |
 
 
 # lien de raw et cleaned dataset avec 500_000 row
