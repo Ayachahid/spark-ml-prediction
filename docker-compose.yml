@@ -132,6 +132,7 @@ services:
   # JUPYTERLAB + PYSPARK
   # =====================
   jupyter:
+<<<<<<< HEAD
     image: jupyter/pyspark-notebook:spark-3.4.1
     container_name: jupyter
     environment:
@@ -139,6 +140,18 @@ services:
       - JUPYTER_ENABLE_LAB=yes
       - JUPYTER_TOKEN=projet123
       - PYSPARK_PYTHON=python3
+=======
+    build: ./docker/jupyter
+    container_name: jupyter
+    environment:
+      - JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+      - SPARK_HOME=/usr/local/spark
+      - SPARK_MASTER=spark://spark-master:7077
+      - JUPYTER_ENABLE_LAB=yes
+      - JUPYTER_TOKEN=projet123
+      - PYSPARK_PYTHON=/opt/conda/bin/python
+      - PYTHONPATH=/opt/conda/lib/python3.11/site-packages:/usr/local/spark/python
+>>>>>>> origin/dev
     ports:
       - "8888:8888"
     volumes:

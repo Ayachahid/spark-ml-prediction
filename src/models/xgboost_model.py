@@ -70,13 +70,21 @@ train_data, test_data = final_data.randomSplit([0.8, 0.2], seed=42)
 
 # ============================================================
 # 7. XGBOOST MODEL
+<<<<<<< HEAD
+=======
+# FIX: n_estimators → num_boost_round (paramètre correct pour SparkXGBRegressor)
+>>>>>>> origin/dev
 # ============================================================
 
 xgb = SparkXGBRegressor(
     features_col="features",
     label_col=label_column,
     max_depth=8,
+<<<<<<< HEAD
     n_estimators=150,
+=======
+    num_boost_round=150,
+>>>>>>> origin/dev
     learning_rate=0.1,
     objective="reg:squarederror"
 )

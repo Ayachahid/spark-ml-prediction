@@ -30,22 +30,42 @@ def run_model(name, path):
         return None
 
     # ========================================================
+<<<<<<< HEAD
     # EXTRACT RMSE & R2 FROM OUTPUT
     # ========================================================
     rmse_match = re.search(r"RMSE\s*:\s*([0-9.]+)", output)
     r2_match = re.search(r"R2\s*:\s*([0-9.]+)", output)
+=======
+    # EXTRACT RMSE, R2 & TIME FROM OUTPUT
+    # FIX: ajout de l'extraction du temps d'entraînement
+    # ========================================================
+    rmse_match = re.search(r"RMSE\s*:\s*([0-9.]+)", output)
+    r2_match   = re.search(r"R2\s*:\s*([0-9.]+)", output)
+    time_match = re.search(r"TIME\s*:\s*([0-9.]+)", output)
+>>>>>>> origin/dev
 
     if not rmse_match or not r2_match:
         print(f"⚠ Could not extract metrics for {name}")
         return None
 
     metrics = {
+<<<<<<< HEAD
         "rmse": float(rmse_match.group(1)),
         "r2": float(r2_match.group(1))
+=======
+        "rmse":          float(rmse_match.group(1)),
+        "r2":            float(r2_match.group(1)),
+        "training_time": float(time_match.group(1)) if time_match else None
+>>>>>>> origin/dev
     }
 
     print(f"✔ RMSE = {metrics['rmse']}")
     print(f"✔ R2   = {metrics['r2']}")
+<<<<<<< HEAD
+=======
+    if metrics["training_time"] is not None:
+        print(f"✔ TIME = {metrics['training_time']:.2f} seconds")
+>>>>>>> origin/dev
 
     return metrics
 
@@ -71,6 +91,7 @@ def main():
 
     # ========================================================
     # RUN ALL MODELS
+<<<<<<< HEAD
     # ========================================================
     for name, path in models:
         metrics = run_model(name, path)
@@ -89,6 +110,32 @@ def main():
         print(f"\n{name}")
         print(f"   RMSE: {metrics['rmse']}")
         print(f"   R2  : {metrics['r2']}")
+=======
+    # FIX: try/except ajouté pour robustesse
+    # ========================================================
+    for name, path in models:
+        try:
+            metrics = run_model(name, path)
+            if metrics:
+                results[name] = metrics
+        except Exception as e:
+            print(f"❌ Exception lors de l'exécution de {name}: {e}")
+
+    # ========================================================
+    # COMPARE MODELS - tableau trié par R2 décroissant
+    # ========================================================
+    print("\n==============================")
+    print("MODEL COMPARISON (trié par R2)")
+    print("==============================")
+
+    sorted_results = sorted(results.items(), key=lambda x: x[1]["r2"], reverse=True)
+
+    print(f"\n{'Modèle':<22} {'RMSE':>10} {'R2':>8} {'Temps (s)':>12}")
+    print("-" * 56)
+    for name, metrics in sorted_results:
+        t = f"{metrics['training_time']:.2f}" if metrics["training_time"] is not None else "N/A"
+        print(f"{name:<22} {metrics['rmse']:>10.4f} {metrics['r2']:>8.4f} {t:>12}")
+>>>>>>> origin/dev
 
     # ========================================================
     # FIND BEST MODEL
