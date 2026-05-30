@@ -19,7 +19,7 @@ spark = SparkSession.builder \
 # ============================================================
 
 df = spark.read.csv(
-    "hdfs:///datasets/yellow_tripdata_2015-01.csv",
+    "hdfs://namenode:9000/datasets/nyc_taxi_cleaned.csv",
     header=True,
     inferSchema=True
 )
@@ -151,7 +151,7 @@ df = df.withColumn(
 )
 
 # ============================================================
-# 14. SPEED FEATURE (VERY IMPORTANT)
+# 14. SPEED FEATURE
 # ============================================================
 
 df = df.withColumn(
@@ -174,20 +174,20 @@ print("CLEANED DATA")
 df.show(5)
 
 print("FINAL ROWS:", df.count())
-
 df.printSchema()
 
 # ============================================================
-# 16. SAVE CLEAN DATASET
+# 16. SAVE CLEAN DATASET TO HDFS
 # ============================================================
 
 df.write.mode("overwrite") \
     .option("header", True) \
-    .csv("hdfs:///datasets/nyc_taxi_cleaned")
+    .csv("hdfs://namenode:9000/datasets/nyc_taxi_cleaned_csv")
 
-# Parquet version (recommended for Spark)
 df.write.mode("overwrite") \
-    .parquet("hdfs:///datasets/nyc_taxi_cleaned_parquet")
+    .parquet("hdfs://namenode:9000/datasets/nyc_taxi_cleaned_parquet")
+
+print("Saved to HDFS successfully.")
 
 # ============================================================
 # 17. STOP SPARK
