@@ -119,6 +119,61 @@ def main():
     else:
         print("❌ No valid results found")
 
+    # ========================================================
+    # CLUSTERING MODELS (Khadija)
+    # ========================================================
+    print("\n==============================")
+    print("CLUSTERING MODELS")
+    print("==============================")
+
+    km_metrics = run_clustering("KMeans", "src/models/kmeans_clustering.py")
+    best_k = km_metrics["k"] if km_metrics else 2
+
+    run_clustering("BisectingKMeans", "src/models/bisecting_kmeans_clustering.py", best_k)
+    run_clustering("GaussianMixture", "src/models/gmm_clustering.py", best_k)
+
+
+# ============================================================
+# RUN CLUSTERING MODEL + EXTRACT SILHOUETTE
+# ============================================================
+def run_clustering(name, path, best_k=None):
+    print("\n" + "=" * 70)
+    print(f"RUNNING CLUSTERING: {name}")
+    print("=" * 70)
+
+    env = {"BEST_K": str(best_k)} if best_k else {}
+    import os
+    full_env = {**os.environ, **env}
+
+    result = subprocess.run(
+        ["spark-submit", path],
+        capture_output=True,
+        text=True,
+        env=full_env
+    )
+
+    output = result.stdout
+
+    if result.returncode != 0:
+        print(f"ERROR in {name}")
+        print(result.stderr)
+        return None
+
+    sil_match = re.search(r"silhouette=([0-9.]+)", output)
+    k_match   = re.search(r"Best K = (\d+)", output)
+
+    if not sil_match:
+        print(f"Could not extract silhouette for {name}")
+        return None
+
+    metrics = {
+        "silhouette": float(sil_match.group(1)),
+        "k": int(k_match.group(1)) if k_match else best_k
+    }
+
+    print(f"Silhouette = {metrics['silhouette']:.4f} | K = {metrics['k']}")
+    return metrics
+
 
 # ============================================================
 if __name__ == "__main__":
