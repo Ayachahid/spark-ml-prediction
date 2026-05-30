@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+
+<configuration>
+
+  <!-- ================================================
+       Adresse principale du système de fichiers HDFS
+       Tout le monde (Spark, Jupyter) utilise cette URL
+       pour lire/écrire des fichiers
+  ================================================ -->
+  <property>
+    <name>fs.defaultFS</name>
+    <value>hdfs://namenode:9000</value>
+    <description>URI du namenode HDFS</description>
+  </property>
+
+  <!-- ================================================
+       Dossier temporaire utilisé par Hadoop
+  ================================================ -->
+  <property>
+    <name>hadoop.tmp.dir</name>
+    <value>/hadoop/dfs/tmp</value>
+    <description>Répertoire temporaire Hadoop</description>
+  </property>
+
+  <!-- ================================================
+       Timeout de connexion (en millisecondes)
+  ================================================ -->
+  <property>
+    <name>ipc.client.connect.timeout</name>
+    <value>10000</value>
+  </property>
+
+</configuration>
