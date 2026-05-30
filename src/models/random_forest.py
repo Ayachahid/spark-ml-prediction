@@ -137,13 +137,13 @@ predictions.select("prediction", label_column).show(10)
 # 13. SAVE MODEL (SPARK FORMAT)
 # ============================================================
 
-model.save("hdfs:///models/random_forest_model")
+model.write().overwrite().save("hdfs:///models/random_forest_model")
 
 # ============================================================
 # 14. SAVE RESULTS CSV
 # ============================================================
 
-predictions.write.mode("overwrite") \
+predictions.select("prediction", label_column).write.mode("overwrite") \
     .option("header", True) \
     .csv("hdfs:///results/random_forest_predictions")
 

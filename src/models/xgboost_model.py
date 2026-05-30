@@ -139,13 +139,13 @@ predictions.select("prediction", label_column).show(10)
 # 13. SAVE MODEL
 # ============================================================
 
-model.save("hdfs:///models/xgboost_model")
+model.write().overwrite().save("hdfs:///models/xgboost_model")
 
 # ============================================================
 # 14. SAVE PREDICTIONS
 # ============================================================
 
-predictions.write.mode("overwrite") \
+predictions.select("prediction", label_column).write.mode("overwrite") \
     .option("header", True) \
     .csv("hdfs:///results/xgboost_predictions")
 
