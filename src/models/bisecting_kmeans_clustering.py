@@ -34,7 +34,7 @@ print("\n[INFO] Reading cleaned parquet from HDFS...")
 df = spark.read.parquet(INPUT_PATH).select(FEATURE_COLS).dropna()
 
 # Sample to 20% for speed
-df = df.sample(fraction=0.2, seed=42)
+df = df.sample(fraction=0.01, seed=42)
 print(f"[INFO] Rows used (20% sample): {df.count():,}")
 
 assembler    = VectorAssembler(inputCols=FEATURE_COLS, outputCol="raw_features")
