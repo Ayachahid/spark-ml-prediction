@@ -74,6 +74,9 @@ print("\n[INFO] Exemple affectation douce (GMM uniquement) :")
 predictions.select("prediction", "probability", "trip_distance", "pickup_hour") \
            .limit(10).show(truncate=False)
 
+predictions.write.mode("overwrite").parquet(OUTPUT_PATH)
+print(f"[INFO] Saved to {OUTPUT_PATH}")
+
 df_scaled.unpersist()
 spark.stop()
 print("[INFO] GaussianMixture done.")

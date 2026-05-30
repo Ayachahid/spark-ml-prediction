@@ -2,6 +2,7 @@
 # MAIN.PY - SPARK ML COMPARISON PIPELINE (FINAL VERSION)
 # ============================================================
 
+import os
 import subprocess
 import sys
 import re
@@ -52,6 +53,47 @@ def run_model(name, path):
     if metrics["training_time"] is not None:
         print(f"✔ TIME = {metrics['training_time']:.2f} seconds")
 
+    return metrics
+
+
+# ============================================================
+# RUN CLUSTERING MODEL + EXTRACT SILHOUETTE
+# ============================================================
+def run_clustering(name, path, best_k=None):
+    print("\n" + "=" * 70)
+    print(f"RUNNING CLUSTERING: {name}")
+    print("=" * 70)
+
+    env      = {"BEST_K": str(best_k)} if best_k else {}
+    full_env = {**os.environ, **env}
+
+    result = subprocess.run(
+        ["spark-submit", path],
+        capture_output=True,
+        text=True,
+        env=full_env
+    )
+
+    output = result.stdout
+
+    if result.returncode != 0:
+        print(f"ERROR in {name}")
+        print(result.stderr)
+        return None
+
+    sil_match = re.search(r"silhouette=([0-9.]+)", output)
+    k_match   = re.search(r"Best K = (\d+)", output)
+
+    if not sil_match:
+        print(f"Could not extract silhouette for {name}")
+        return None
+
+    metrics = {
+        "silhouette": float(sil_match.group(1)),
+        "k": int(k_match.group(1)) if k_match else best_k
+    }
+
+    print(f"Silhouette = {metrics['silhouette']:.4f} | K = {metrics['k']}")
     return metrics
 
 
@@ -126,53 +168,39 @@ def main():
     print("CLUSTERING MODELS")
     print("==============================")
 
-    km_metrics = run_clustering("KMeans", "src/models/kmeans_clustering.py")
-    best_k = km_metrics["k"] if km_metrics else 2
+    km_metrics  = run_clustering("KMeans", "src/models/kmeans_clustering.py")
+    best_k      = km_metrics["k"] if km_metrics else 2
 
-    run_clustering("BisectingKMeans", "src/models/bisecting_kmeans_clustering.py", best_k)
-    run_clustering("GaussianMixture", "src/models/gmm_clustering.py", best_k)
+    bkm_metrics = run_clustering("BisectingKMeans", "src/models/bisecting_kmeans_clustering.py", best_k)
+    gmm_metrics = run_clustering("GaussianMixture", "src/models/gmm_clustering.py", best_k)
 
+    # ========================================================
+    # CLUSTERING COMPARISON TABLE
+    # ========================================================
+    print("\n==============================")
+    print("CLUSTERING COMPARISON")
+    print("==============================")
 
-# ============================================================
-# RUN CLUSTERING MODEL + EXTRACT SILHOUETTE
-# ============================================================
-def run_clustering(name, path, best_k=None):
-    print("\n" + "=" * 70)
-    print(f"RUNNING CLUSTERING: {name}")
-    print("=" * 70)
+    clustering_results = [
+        ("KMeans",          km_metrics),
+        ("BisectingKMeans", bkm_metrics),
+        ("GaussianMixture", gmm_metrics),
+    ]
 
-    env = {"BEST_K": str(best_k)} if best_k else {}
-    import os
-    full_env = {**os.environ, **env}
+    print(f"\n{'Algorithme':<20} {'Silhouette':>12} {'K':>5}")
+    print("-" * 40)
+    for algo, m in clustering_results:
+        if m:
+            print(f"{algo:<20} {m['silhouette']:>12.4f} {m['k']:>5}")
+        else:
+            print(f"{algo:<20} {'N/A':>12} {'N/A':>5}")
 
-    result = subprocess.run(
-        ["spark-submit", path],
-        capture_output=True,
-        text=True,
-        env=full_env
-    )
-
-    output = result.stdout
-
-    if result.returncode != 0:
-        print(f"ERROR in {name}")
-        print(result.stderr)
-        return None
-
-    sil_match = re.search(r"silhouette=([0-9.]+)", output)
-    k_match   = re.search(r"Best K = (\d+)", output)
-
-    if not sil_match:
-        print(f"Could not extract silhouette for {name}")
-        return None
-
-    metrics = {
-        "silhouette": float(sil_match.group(1)),
-        "k": int(k_match.group(1)) if k_match else best_k
-    }
-
-    print(f"Silhouette = {metrics['silhouette']:.4f} | K = {metrics['k']}")
-    return metrics
+    valid = [(a, m) for a, m in clustering_results if m]
+    if valid:
+        best_algo = max(valid, key=lambda x: x[1]["silhouette"])
+        print(f"\nBest clustering algorithm : {best_algo[0]}")
+        print(f"Silhouette                : {best_algo[1]['silhouette']:.4f}")
+        print(f"K                         : {best_algo[1]['k']}")
 
 
 # ============================================================

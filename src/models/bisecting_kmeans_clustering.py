@@ -70,6 +70,9 @@ predictions.groupBy("prediction").agg(
     F.round(F.avg("pickup_weekday"),        2).alias("Jour_Moy")
 ).orderBy("prediction").show(truncate=False)
 
+predictions.write.mode("overwrite").parquet(OUTPUT_PATH)
+print(f"[INFO] Saved to {OUTPUT_PATH}")
+
 df_scaled.unpersist()
 spark.stop()
 print("[INFO] BisectingKMeans done.")
