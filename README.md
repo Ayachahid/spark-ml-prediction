@@ -205,7 +205,7 @@ puis affiche un **tableau comparatif** et désigne le **meilleur modèle** (meil
 > Les scripts de **clustering** se lancent individuellement (voir ci-dessous) et écrivent
 > leurs résultats dans `hdfs:///results/clustering/...`.
 
-Lancer **un seul modèle** manuellement :
+Lancer **un seul modèle de régression** manuellement :
 
 ```powershell
 docker exec -e HADOOP_USER_NAME=root spark-master /opt/spark/bin/spark-submit `
@@ -213,6 +213,49 @@ docker exec -e HADOOP_USER_NAME=root spark-master /opt/spark/bin/spark-submit `
   --conf spark.hadoop.fs.defaultFS=hdfs://namenode:9000 `
   /opt/src/models/linear_regression.py
 ```
+
+### Lancer les modèles de Clustering
+
+> KMeans doit tourner en premier — il détermine le K optimal pour les deux autres.
+
+```powershell
+# 1. Copier les scripts dans le conteneur
+docker cp src/models/kmeans_clustering.py spark-master:/tmp/kmeans_clustering.py
+docker cp src/models/bisecting_kmeans_clustering.py spark-master:/tmp/bisecting_kmeans_clustering.py
+docker cp src/models/gmm_clustering.py spark-master:/tmp/gmm_clustering.py
+
+# 2. Corriger les permissions HDFS
+docker exec namenode hdfs dfs -mkdir -p /results/clustering/bisecting_kmeans /results/clustering/gmm
+docker exec namenode hdfs dfs -chmod -R 777 /results
+
+# 3. KMeans — K optimal automatique (teste K=2 à 6 via score silhouette)
+docker exec -e HADOOP_USER_NAME=root spark-master /opt/spark/bin/spark-submit `
+  --master spark://spark-master:7077 `
+  --conf spark.hadoop.fs.defaultFS=hdfs://namenode:9000 `
+  /tmp/kmeans_clustering.py
+
+# 4. BisectingKMeans
+docker exec -e HADOOP_USER_NAME=root -e BEST_K=2 spark-master /opt/spark/bin/spark-submit `
+  --master spark://spark-master:7077 `
+  --conf spark.hadoop.fs.defaultFS=hdfs://namenode:9000 `
+  /tmp/bisecting_kmeans_clustering.py
+
+# 5. GaussianMixture
+docker exec -e HADOOP_USER_NAME=root -e BEST_K=2 spark-master /opt/spark/bin/spark-submit `
+  --master spark://spark-master:7077 `
+  --conf spark.hadoop.fs.defaultFS=hdfs://namenode:9000 `
+  /tmp/gmm_clustering.py
+```
+
+Résultats du clustering :
+
+| Algorithme | K | Silhouette | Temps |
+|-----------|---|-----------|-------|
+| KMeans | 2 | **0.7006** | 29s |
+| BisectingKMeans | 2 | 0.6807 | 23s |
+| GaussianMixture | 2 | 0.5511 | 30s |
+
+Résultats sauvegardés dans HDFS : `hdfs:///results/clustering/`
 
  Tous les résultats sont visibles sur **http://localhost:5001**.
 
