@@ -1,5 +1,6 @@
 version: "3.8"
 
+
 # ======================================================
 #  Réseau commun — Spark ET Hadoop se voient par nom
 # ======================================================
@@ -70,7 +71,10 @@ services:
   # SPARK MASTER
   # =====================
   spark-master:
-    image: apache/spark:3.4.1
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    image: spark-ml:3.4.1
     container_name: spark-master
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
     environment:
@@ -81,6 +85,8 @@ services:
     ports:
       - "8080:8080"
       - "7077:7077"
+    volumes:
+      - ./src:/opt/src
     depends_on:
       - namenode
     networks:
@@ -90,7 +96,7 @@ services:
   # SPARK WORKERS
   # =====================
   spark-worker1:
-    image: apache/spark:3.4.1
+    image: spark-ml:3.4.1
     container_name: spark-worker1
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
     environment:
@@ -103,7 +109,7 @@ services:
       - cluster_net
 
   spark-worker2:
-    image: apache/spark:3.4.1
+    image: spark-ml:3.4.1
     container_name: spark-worker2
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
     environment:
@@ -116,7 +122,7 @@ services:
       - cluster_net
 
   spark-worker3:
-    image: apache/spark:3.4.1
+    image: spark-ml:3.4.1
     container_name: spark-worker3
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
     environment:
