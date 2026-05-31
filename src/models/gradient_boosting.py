@@ -136,13 +136,13 @@ predictions.select("prediction", label_column).show(10)
 # 13. SAVE MODEL
 # ============================================================
 
-model.save("hdfs:///models/gradient_boosting_model")
+model.write().overwrite().save("hdfs:///models/gradient_boosting_model")
 
 # ============================================================
 # 14. SAVE RESULTS CSV
 # ============================================================
 
-predictions.write.mode("overwrite") \
+predictions.select("prediction", label_column).write.mode("overwrite") \
     .option("header", True) \
     .csv("hdfs:///results/gradient_boosting_predictions")
 

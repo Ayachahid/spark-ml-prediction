@@ -19,7 +19,7 @@ spark = SparkSession.builder \
 # ============================================================
 
 df = spark.read.csv(
-    "hdfs://namenode:9000/datasets/nyc_taxi_cleaned.csv",
+    "hdfs:///data/raw/dataset.csv",
     header=True,
     inferSchema=True
 )
@@ -151,7 +151,7 @@ df = df.withColumn(
 )
 
 # ============================================================
-# 14. SPEED FEATURE
+# 14. SPEED FEATURE (VERY IMPORTANT)
 # ============================================================
 
 df = df.withColumn(
@@ -167,6 +167,14 @@ df = df.withColumn(
 df = df.filter(col("speed_kmh") < 120)
 
 # ============================================================
+# 14b. ÉCHANTILLONNAGE À ~500k LIGNES
+# (le dataset complet de 2 Go fait planter les executors de 1 Go
+#  par manque de mémoire — on réduit pour un cluster léger)
+# ============================================================
+
+df = df.sample(fraction=0.05, seed=42)
+
+# ============================================================
 # 15. FINAL DATA CHECK
 # ============================================================
 
@@ -174,20 +182,20 @@ print("CLEANED DATA")
 df.show(5)
 
 print("FINAL ROWS:", df.count())
+
 df.printSchema()
 
 # ============================================================
-# 16. SAVE CLEAN DATASET TO HDFS
+# 16. SAVE CLEAN DATASET
 # ============================================================
 
 df.write.mode("overwrite") \
     .option("header", True) \
-    .csv("hdfs://namenode:9000/datasets/nyc_taxi_cleaned_csv")
+    .csv("hdfs:///datasets/nyc_taxi_cleaned")
 
+# Parquet version (recommended for Spark)
 df.write.mode("overwrite") \
-    .parquet("hdfs://namenode:9000/datasets/nyc_taxi_cleaned_parquet")
-
-print("Saved to HDFS successfully.")
+    .parquet("hdfs:///datasets/nyc_taxi_cleaned_parquet")
 
 # ============================================================
 # 17. STOP SPARK
