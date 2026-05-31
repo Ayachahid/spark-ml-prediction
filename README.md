@@ -28,7 +28,7 @@ Le cluster est composé de **10 conteneurs** sur un réseau Docker commun (`clus
 
 **NYC Yellow Taxi Trip Data — Janvier 2015** (NYC Taxi & Limousine Commission).
 
-- ~**12,7 millions** de courses, fichier `yellow_tripdata_2015-01.csv` (~**2 Go**)
+- **12,7 millions** de courses, fichier `yellow_tripdata_2015-01.csv` (**2 Go**)
 - Pour que les modèles tiennent dans la RAM des workers (1 Go), `cleaning.py`
   **échantillonne à 5 %** (`.sample(fraction=0.05)`) → **~500k–620k lignes** après nettoyage.
 
