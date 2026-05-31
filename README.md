@@ -265,24 +265,24 @@ spark-ml-prediction/
 │   └── jupyter/
 │       └── Dockerfile         # Image custom avec py4j
 ├── notebooks/
-│   ├── exploration.ipynb      # Analyse exploratoire (Imane)
-│   └── training.ipynb         # Notebook d'entraînement (Halima)
+│   ├── exploration.ipynb      # Analyse exploratoire 
+│   └── training.ipynb         # Notebook d'entraînement 
 ├── scripts/
-│   ├── start_cluster.sh       # Démarre le cluster Docker (Aya)
-│   ├── upload_to_hdfs.sh      # Upload dataset → HDFS (Aya)
-│   └── check_hdfs.sh          # Vérifie l'état HDFS (Aya)
+│   ├── start_cluster.sh       # Démarre le cluster Docker 
+│   ├── upload_to_hdfs.sh      # Upload dataset → HDFS 
+│   └── check_hdfs.sh          # Vérifie l'état HDFS 
 ├── src/
-│   ├── cleaning.py            # Nettoyage + feature engineering (Salma)
-│   ├── spark_session.py       # Session Spark réutilisable (Oumaima)
-│   ├── mlflow_tracking.py     # Tracking MLflow (Oumaima)
-│   ├── evaluation.py          # Métriques et comparaison (Khadija)
-│   ├── main.py                # Pipeline principal (Romayssa)
+│   ├── cleaning.py            # Nettoyage + feature engineering 
+│   ├── spark_session.py       # Session Spark réutilisable 
+│   ├── mlflow_tracking.py     # Tracking MLflow 
+│   ├── evaluation.py          # Métriques et comparaison 
+│   ├── main.py                # Pipeline principal 
 │   └── models/
-│       ├── linear_regression.py    # Régression Linéaire (Halima)
-│       ├── decision_tree.py        # Arbre de Décision (Khadija)
-│       ├── random_forest.py        # Random Forest (Salma)
-│       ├── gradient_boosting.py    # Gradient Boosting (Romayssa)
-│       └── xgboost_model.py        # XGBoost (Romayssa)
+│       ├── linear_regression.py    # Régression Linéaire 
+│       ├── decision_tree.py        # Arbre de Décision 
+│       ├── random_forest.py        # Random Forest 
+│       ├── gradient_boosting.py    # Gradient Boosting 
+│       └── xgboost_model.py        # XGBoost 
 ├── docker-compose.yml
 ├── Dockerfile.spark
 ├── requirements.txt
