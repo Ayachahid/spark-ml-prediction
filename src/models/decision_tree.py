@@ -140,13 +140,13 @@ predictions.select(
 # 13. SAVE MODEL
 # ============================================================
 
-model.save("hdfs:///models/decision_tree_model")
+model.write().overwrite().save("hdfs:///models/decision_tree_model")
 
 # ============================================================
 # 14. SAVE RESULTS CSV
 # ============================================================
 
-predictions.write.mode("overwrite") \
+predictions.select("prediction", label_column).write.mode("overwrite") \
     .option("header", True) \
     .csv("hdfs:///results/decision_tree_predictions")
 

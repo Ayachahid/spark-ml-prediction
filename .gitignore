@@ -5,3 +5,10 @@ __pycache__/
 .ipynb_checkpoints/
 data/*.csv
 .git/lfs/
+data/raw/*.csv
+data/raw/*.parquet
+data/raw/*.json
+
+mlflow/mlruns/
+  
+mlflow/

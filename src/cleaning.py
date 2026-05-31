@@ -19,7 +19,7 @@ spark = SparkSession.builder \
 # ============================================================
 
 df = spark.read.csv(
-    "hdfs:///datasets/yellow_tripdata_2015-01.csv",
+    "hdfs:///data/raw/dataset.csv",
     header=True,
     inferSchema=True
 )
@@ -165,6 +165,14 @@ df = df.withColumn(
 )
 
 df = df.filter(col("speed_kmh") < 120)
+
+# ============================================================
+# 14b. ÉCHANTILLONNAGE À ~500k LIGNES
+# (le dataset complet de 2 Go fait planter les executors de 1 Go
+#  par manque de mémoire — on réduit pour un cluster léger)
+# ============================================================
+
+df = df.sample(fraction=0.05, seed=42)
 
 # ============================================================
 # 15. FINAL DATA CHECK
