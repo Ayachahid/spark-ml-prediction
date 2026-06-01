@@ -22,9 +22,7 @@ spark = SparkSession.builder \
 # 2. LOAD CLEAN DATASET FROM HDFS
 # ============================================================
 
-df = spark.read.parquet(
-    "hdfs:///datasets/nyc_taxi_cleaned_parquet"
-)
+df = spark.read.parquet("hdfs://namenode:9000/datasets/nyc_taxi_cleaned_parquet")
 
 # ============================================================
 # 3. SELECT FEATURES

@@ -19,7 +19,7 @@ spark = SparkSession.builder \
 # ============================================================
 
 df = spark.read.csv(
-    "hdfs:///data/raw/dataset.csv",
+    "hdfs://namenode:9000/data/raw/dataset.csv",
     header=True,
     inferSchema=True
 )

@@ -26,7 +26,7 @@ if [ ! -f "$COMPOSE_FILE" ]; then
 fi
 
 echo "[1/4] Pulling latest images..."
-docker compose -f "$COMPOSE_FILE" pull
+docker compose -f "$COMPOSE_FILE" build 
 
 echo "[2/4] Starting containers..."
 docker compose -f "$COMPOSE_FILE" up -d
@@ -42,5 +42,5 @@ echo "✅ Cluster is up!"
 echo "   HDFS NameNode UI  → http://localhost:9870"
 echo "   Spark Master UI   → http://localhost:8080"
 echo "   JupyterLab        → http://localhost:8888  (token: projet123)"
-echo "   MLflow UI         → http://localhost:5000  (once  added)"
+echo "   MLflow UI         → http://localhost:5001  (once  added)"
 echo ""
